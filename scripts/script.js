@@ -57,6 +57,7 @@ function renderMovies(movies) {
     card.addEventListener('click', () => {
       if (!movie.imdbID) return;
       loadMovieDetails(movie.imdbID);
+      
     });
 
     moviesEl.appendChild(card);
@@ -159,6 +160,8 @@ async function loadMovieDetails(imdbID) {
       </p>
       <p class="details__plot">${plot}</p>
     `;
+
+    detailsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
     console.error('Ошибка при загрузке деталей фильма:', error);
     detailsEl.textContent = 'Ошибка при загрузке деталей фильма.';
@@ -187,3 +190,5 @@ yearFilterEl.addEventListener('change', () => {
   if (!lastQuery) return;
   searchMovies(lastQuery);
 });
+
+
